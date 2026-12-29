@@ -84,15 +84,6 @@ Mirage 2000 instrument defintions in /instrumentation (i.e. != /sim/instrumenati
 		</mode>
 	</radar>
 
-	<radar2>
-		<sweep-width-m type="double"> 0.0844 </sweep-width-m>
-		<range-width-m type="double"> 0.0846 </range-width-m>
-		<radius-ppi-display-m type="double"> 0.0846 </radius-ppi-display-m>
-		<hud-eye-dist-m type="double"> 0.766 </hud-eye-dist-m>
-		<hud-radius-m type="double"> 0.071 </hud-radius-m>
-		<hud-vertical-offset-m type="double"> -0.025 </hud-vertical-offset-m>
-	</radar2>
-
 	<terrain-radar>
 		<hi-elev>
 			<alt-ft type="double">  -9999.9 </alt-ft>
