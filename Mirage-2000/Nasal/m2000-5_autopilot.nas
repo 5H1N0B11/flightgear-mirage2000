@@ -11,6 +11,7 @@ var input = {
 	alpha                      : "/orientation/alpha-deg",
 	heading_magnetic_deg       : "/orientation/heading-magnetic-deg",
 	altitude                   : "/position/altitude-ft",
+	radar_alt                  : "/position/altitude-agl-ft",
 	airspeed                   : "/velocities/airspeed-kt",
 	ap_status                  : "/autopilot/locks/AP-status",
 	ap_lock_altitude           : "/autopilot/locks/altitude",
@@ -68,17 +69,20 @@ var ap_mode = consts.AP_MODE_OFF;
 # Vertical-speed caps (fpm) written to /autopilot/settings/target-climb-rate-fpm,
 # which the "IT-CONTROLLER: FPM Hold" controller in Mirage-2000-autopilot.xml uses
 # to clamp the climb/descent rate it commands while the ALT lock is engaged.
-var ATT_HOLD_CLIMB_RATE_FPM     = 500;  # plain "hold this attitude" - deliberately gentle
-var ALT_SEL_CLIMB_RATE_MIN_FPM  = 1600; # ALT-selected capture, low speed
+var ALT_SEL_CLIMB_RATE_MIN_FPM  = 2000; # ALT-selected capture, low speed
 var ALT_SEL_CLIMB_RATE_MAX_FPM  = 6000; # ALT-selected capture, high speed
 
 # Airspeed-scaled climb/descent rate for capturing a selected altitude:
 # ~1500 fpm up to 200 kt, ~3000 fpm at 400 kt cruise, ~4500 fpm from 600 kt up.
 # The FPM Hold controller still tapers this to a smooth capture near the target.
 var _selectedAltitudeClimbRate = func() {
+	var diff = input.altitude.getValue() - input.ap_target_altitude.getValue();
 	var ias = input.airspeed.getValue();
 	if (ias == nil) {
 		return ALT_SEL_CLIMB_RATE_MIN_FPM;
+	}
+	if (diff > 0) { # if we are above the target altitude, then the climb rate must be negative
+		ias = ias * -1;
 	}
 	return math.clamp(ias * 8.0, ALT_SEL_CLIMB_RATE_MIN_FPM, ALT_SEL_CLIMB_RATE_MAX_FPM);
 }
@@ -88,10 +92,6 @@ var initAutopilot = func() {
 }
 
 var updateAPMode = func(btn_pressed) {
-	print("Autopilot got button pressed: "~btn_pressed);
-	print("AP status: "~input.ap_status.getValue());
-	print("AP mode: "~ap_mode);
-
 	# first test standby
 	var ap_in_standby = input.ap_status.getValue() == consts.AP_STATUS_STBY;
 	if (ap_in_standby) {
@@ -128,9 +128,10 @@ var updateAPMode = func(btn_pressed) {
 		} else {
 			if (_checkAPOperationalLimits(consts.AP_MODE_ALTITUDE_HOLD) == true) {
 				_changeMode(consts.AP_MODE_ALTITUDE_HOLD);
-				input.ap_target_altitude.setValue(input.altitude.getValue());
+				var captured_alt = input.altitude.getValue();
+				input.ap_target_altitude.setValue(captured_alt);
+				screen.log.write(sprintf("Captured altitude: %d", captured_alt));
 				input.ap_lock_altitude.setValue(consts.AP_LOCK_ALTITUDE_ALT);
-				input.ap_target_climb_rate.setValue(_selectedAltitudeClimbRate());
 			}
 		}
 	} else if (btn_pressed == consts.BTN_ALT_AFF) {
@@ -139,9 +140,10 @@ var updateAPMode = func(btn_pressed) {
 		} else {
 			if (_checkAPOperationalLimits(consts.AP_MODE_ALTITUDE_SELECTED) == true) {
 				_changeMode(consts.AP_MODE_ALTITUDE_SELECTED);
-				input.ap_target_altitude.setValue(input.ap_selected_altitude.getValue());
+				var selected_alt = input.ap_selected_altitude.getValue();
+				input.ap_target_altitude.setValue(selected_alt);
+				screen.log.write(sprintf("Currently selected altitude: %d", selected_alt));
 				input.ap_lock_altitude.setValue(consts.AP_LOCK_ALTITUDE_ALT);
-				input.ap_target_climb_rate.setValue(_selectedAltitudeClimbRate());
 			}
 		}
 	} else if (btn_pressed == consts.BTN_APP) {
@@ -179,8 +181,8 @@ var _resetAttitudeMode = func {
 
 	# attitude pitch
 	input.ap_lock_altitude.setValue(consts.AP_LOCK_ALTITUDE_PITCH);
-	input.ap_target_pitch_deg.setValue(input.pitch_deg.getValue());
-	input.ap_target_climb_rate.setValue(ATT_HOLD_CLIMB_RATE_FPM); # back to the gentle default
+	var captured_pitch = input.pitch_deg.getValue();
+	input.ap_target_pitch_deg.setValue(captured_pitch);
 
 	# attitude roll
 	var current_roll = input.roll_deg.getValue();
@@ -192,8 +194,10 @@ var _resetAttitudeMode = func {
 		}
 		input.ap_target_roll_deg.setValue(current_roll);
 		input.ap_lock_heading.setValue(consts.AP_LOCK_HEADING_ROLL);
+		screen.log.write(sprintf("Captured pitch: %d; captured roll: %d", captured_pitch, current_roll));
 	} else {
-		current_heading = input.heading_magnetic_deg.getValue();
+		var current_heading = input.heading_magnetic_deg.getValue();
+		screen.log.write(sprintf("Captured pitch: %d; captured mag. hdg: %03d", captured_pitch, current_heading));
 		input.ap_target_heading_deg.setValue(current_heading);
 		input.ap_lock_heading.setValue(consts.AP_LOCK_HEADING_HDG);
 		_courseOffset(current_heading);
@@ -257,18 +261,21 @@ var _checkAPOperationalLimits = func(check_mode) {
 			return false;
 		}
 	}
-	var current_altitude = input.altitude.getValue();
-	if (current_altitude > 50000) {
+
+	if (input.altitude.getValue() > 50000) {
 		screen.log.write("Altitude is over operational limits for autopilot");
 		return false;
-	} else if (current_altitude < 1000 and check_mode == consts.AP_MODE_ALTITUDE_SELECTED) {
-		screen.log.write("Altitude is under operational limits for autopilot");
+	}
+
+	var radar_alt = input.radar_alt.getValue();
+	if (radar_alt < 1000 and check_mode == consts.AP_MODE_ALTITUDE_SELECTED) {
+		screen.log.write("Altitude above ground is under operational limits for autopilot");
 		return false;
-	} else if (current_altitude < 200 and check_mode == consts.AP_MODE_APPROACH) {
-		screen.log.write("Altitude is under operational limits for autopilot");
+	} else if (radar_alt < 200 and check_mode == consts.AP_MODE_APPROACH) {
+		screen.log.write("Altitude above ground is under operational limits for autopilot");
 		return false;
-	} else if (current_altitude < 500) {
-		screen.log.write("Altitude is under operational limits for autopilot");
+	} else if (radar_alt < 500) {
+		screen.log.write("Altitude above ground is under operational limits for autopilot");
 		return false;
 	}
 	return true;
@@ -276,9 +283,6 @@ var _checkAPOperationalLimits = func(check_mode) {
 
 # periodically updates the autopilot with stuff - triggered from main loop in m2000-5.nas
 var updateAutopilot = func () {
-	print("updateAutopilot");
-	print("AP status: "~input.ap_status.getValue());
-	print("AP mode: "~ap_mode);
 	if (input.ap_status.getValue() != consts.AP_STATUS_ON) {
 		return; # nothing to check - not if OFF or STBY
 	}
@@ -286,7 +290,6 @@ var updateAutopilot = func () {
 	# check operational limits
 	check_result = _checkAPOperationalLimits(ap_mode);
 	if (check_result == false) {
-		print("outside operational limits");
 		_changeMode(consts.AP_MODE_OFF);
 		return;
 	}
@@ -294,6 +297,8 @@ var updateAutopilot = func () {
 	# updates for attitude mode plus HDG submode
 	if (ap_mode == consts.AP_MODE_ATTITUDE and input.ap_lock_heading.getValue == consts.AP_LOCK_HEADING_HDG) {
 		_courseOffset(input.ap_target_heading_deg.getValue());
+	} elsif (ap_mode == consts.AP_MODE_ALTITUDE_HOLD) {
+		input.ap_target_climb_rate.setValue(_selectedAltitudeClimbRate()); # keep the capture rate matched to current airspeed
 	} elsif (ap_mode == consts.AP_MODE_ALTITUDE_SELECTED) { # altitude selected mode
 		input.ap_target_altitude.setValue(input.ap_selected_altitude.getValue()); # the pilot could have changed the selected altitude
 		input.ap_target_climb_rate.setValue(_selectedAltitudeClimbRate()); # keep the capture rate matched to current airspeed
@@ -322,9 +327,6 @@ var updateAutopilot = func () {
 }
 
 var updateAutopilotButtonLights = func () {
-	print("updateAutopilotButtonLights");
-	print("AP status: "~input.ap_status.getValue());
-	print("AP mode: "~ap_mode);
 	var ap_status = input.ap_status.getValue();
 	var pa_att_armed = false;
 	var pa_alt_armed = false;
@@ -382,11 +384,6 @@ var updateAutopilotButtonLights = func () {
 var _checkWithinTargetAltitude = func () {
 	# check whether within 7 mb i.e. ~60 m / 190 ft
 	var result = math.abs(input.altitude.getValue() - input.ap_target_altitude.getValue()) < 190;
-	if (result) {
-		print("within target altitude");
-	} else {
-		print("outside target altitude");
-	}
 	return result;
 }
 
