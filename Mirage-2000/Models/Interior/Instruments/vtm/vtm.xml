@@ -2,4 +2,19 @@
 
 <PropertyList>
 	<path>vtm.ac</path>
+
+	<animation>
+		<object-name>vtm_ac_object</object-name>
+	</animation>
+
+	<!-- <effect>
+		<inherits-from>Aircraft/Mirage-2000/Models/Effects/Glass/glass</inherits-from>
+		<object-name>vtm_ac_object</object-name>
+	</effect> -->
+
+	<!-- <effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>vtm_ac_object</object-name>
+	</effect> -->
+
 </PropertyList>

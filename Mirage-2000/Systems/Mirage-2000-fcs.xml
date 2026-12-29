@@ -7,7 +7,7 @@
 <!-- Copyright (c) 2020 Axel Paccalin -->
 
 <system name="Mirage-2000: FCS/FBW">
-	
+
 	<property value="1">fbw/enable</property>
 	<property value="0">fbw/mode</property> <!-- 0: Air/Air (default), 1: Charges -->
 	<property value="0">fbw/man-slat</property> <!-- Debugging -->
@@ -16,16 +16,16 @@
 	<property value="0">fbw/pitch/q-demand</property>
 	<property value="0">fbw/yaw/beta-d</property>
 	<property value="1">fbw/pitch/instrumented-g</property>
-	
+
 	<property value="0">gear/gear-emergency-extension</property>
-	<property value="1">/controls/flight/nws-enabled</property>
-	
+	<property value="0">/controls/flight/nws-enabled</property>
+
 	<!-- Autopilot stuff -->
 	<property value="0">fbw/ap/roll-enabled</property>
 	<property value="0">fbw/ap/pitch-enabled</property>
 	<property value="0">fbw/ap/roll-cmd</property>
 	<property value="0">fbw/ap/g-cmd</property>
-	
+
 	<!-- Default gains for tuning -->
 	<property value="0">fbw/roll/p-gain</property>
 	<property value="0">fbw/roll/d-gain</property>
@@ -36,9 +36,9 @@
 	<property value="0">fbw/yaw/yd-p-gain</property>
 	<property value="0">fbw/yaw/beta-p-gain</property>
 	<property value="0">fbw/yaw/beta-d-gain</property>
-	
+
 	<channel name="Common">
-		
+
 		<switch name="position/wow">
 			<default value="0"/>
 			<test logic="OR" value="1">
@@ -47,14 +47,14 @@
 				gear/unit[2]/WOW eq 1
 			</test>
 		</switch>
-		
+
 		<switch name="fcs/electric-avail">
 			<default value="0"/>
 			<test logic="OR" value="1">
 				/systems/electrical/volts gt 0
 			</test>
 		</switch>
-		
+
 		<switch name="fcs/hydraulic-avail">
 			<default value="0"/>
 			<test logic="OR" value="1">
@@ -62,7 +62,7 @@
 				systems/hydraulics/number2-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<switch name="fbw/gain-switch">
 			<default value="0"/>
 			<test logic="AND" value="1">
@@ -77,7 +77,7 @@
 				fcs/hydraulic-avail ne 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fbw/roll/p-gain">
 			<function>
 				<table>
@@ -94,7 +94,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/roll/d-gain">
 			<function>
 				<table>
@@ -111,7 +111,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/g-p-gain">
 			<function>
 				<table>
@@ -126,7 +126,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/g-i-gain">
 			<function>
 				<table>
@@ -143,7 +143,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/q-p-gain">
 			<function>
 				<table>
@@ -160,7 +160,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/q-d-gain">
 			<function>
 				<table>
@@ -177,7 +177,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/yaw/yd-p-gain">
 			<function>
 				<table>
@@ -194,7 +194,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/yaw/beta-p-gain">
 			<function>
 				<table>
@@ -228,7 +228,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/roll/phidot-rad_sec">
 			<function>
 				<toradians>
@@ -236,7 +236,7 @@
 				</toradians>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/roll/aileron-nul">
 			<function>
 				<table>
@@ -251,7 +251,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/elevator-nul">
 			<function>
 				<table>
@@ -266,7 +266,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/elevator-trim-nul"> <!-- This way, the trim can be reset and not affect the G when the pilot tries to center it -->
 			<function>
 				<table>
@@ -281,7 +281,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/yaw/rudder-nul">
 			<function>
 				<table>
@@ -296,7 +296,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/yaw/rudder-trim-nul"> <!-- This way, the trim can be reset and not affect the Yaw when the pilot tries to center it -->
 			<function>
 				<table>
@@ -311,11 +311,11 @@
 				</table>
 			</function>
 		</fcs_function>
-	
+
 	</channel>
-	
+
 	<channel name="FBW: Roll">
-		
+
 		<fcs_function name="fbw/roll/aileron-modified"> <!-- Make a nice curve, or its too sensitive -->
 			<function>
 				<product>
@@ -342,14 +342,14 @@
 				</product>
 			</function>
 		</fcs_function>
-		
+
 		<switch name="fbw/roll/rudder-rai-input">
 			<default value="fbw/yaw/rudder-nul"/>
 			<test value="0">
 				fbw/ap/roll-enabled eq 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fbw/roll/rate-stick"> <!-- Air/Air: 270 deg/4.71239 rad, Charges: 150 deg/2.61799 rad per sec -->
 			<function>
 				<sum>
@@ -383,12 +383,12 @@
 				</sum>
 			</function>
 		</fcs_function>
-		
+
 		<lag_filter name="fbw/roll/rate-stick-lag">
 			<input>fbw/roll/rate-stick</input>
 			<c1>7.5</c1>
 		</lag_filter>
-		
+
 		<switch name="fbw/roll/rad-hold">
 			<default value="0"/>
 			<test logic="AND" value="1">
@@ -400,7 +400,7 @@
 				velocities/p-rad_sec gt -0.08727
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fbw/roll/rad">
 			<function>
 				<ifthen>
@@ -413,12 +413,12 @@
 				</ifthen>
 			</function>
 		</fcs_function>
-		
+
 		<summer name="fbw/roll/rad-error">
 			<input>attitude/roll-rad</input>
 			<input>-fbw/roll/rad</input>
 		</summer>
-		
+
 		<pure_gain name="fbw/roll/rad-rate">
 			<input>fbw/roll/rad-error</input>
 			<gain>-2.5</gain>
@@ -427,19 +427,19 @@
 				<max>0.0872665</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<summer name="fbw/roll/rate-command">
 			<input>fbw/roll/rate-stick-lag</input>
 			<input>fbw/roll/rad-rate</input>
 		</summer>
-		
+
 		<switch name="fbw/roll/rate-demand">
 			<default value="fbw/roll/rate-command"/>
 			<test value="fbw/ap/roll-cmd">
 				fbw/ap/roll-enabled eq 1
 			</test>
 		</switch>
-		
+
 		<lead_lag_filter name="fbw/roll/phidot-leadlag">
 			<input>fbw/roll/phidot-rad_sec</input>
 			<c1>1.05</c1>
@@ -447,12 +447,12 @@
 			<c3>0.97</c3>
 			<c4>1.0</c4>
 		</lead_lag_filter>
-		
+
 		<summer name="fbw/roll/rate-error">
 			<input>fbw/roll/phidot-leadlag</input>
 			<input>-fbw/roll/rate-demand</input>
 		</summer>
-		
+
 		<pid name="fbw/roll/pid">
 			<input>fbw/roll/rate-error</input>
 			<kp>fbw/roll/p-gain</kp>
@@ -463,7 +463,7 @@
 				<max>0.64</max>
 			</clipto>
 		</pid>
-		
+
 		<pure_gain name="fbw/roll/p-g">
 			<input>fbw/roll/rate-error</input>
 			<gain>fbw/roll/p-gain</gain>
@@ -472,23 +472,23 @@
 				<max>0.64</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<switch name="fbw/roll-output">
 			<default value="fbw/roll/pid"/>
 			<test value="fbw/roll/p-g">
 				fbw/gain-switch gt 0
 			</test>
 		</switch>
-		
+
 		<pure_gain name="fbw/roll-inner-output"> <!-- Change to switch once the inner elevon roll control can be disabled, will require gain scheduling -->
 			<input>fbw/roll-output</input>
 			<gain>1.0</gain>
 		</pure_gain>
-	
+
 	</channel>
-	
+
 	<channel name="FBW: Pitch">
-		
+
 		<summer name="fcs/elevator-sum">
 			<input>fbw/pitch/elevator-nul</input>
 			<input>fbw/pitch/elevator-trim-nul</input>
@@ -497,7 +497,7 @@
 				<max>1.0</max>
 			</clipto>
 		</summer>
-		
+
 		<fcs_function name="fbw/pitch/deadzone">
 			<function>
 				<table>
@@ -511,19 +511,19 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<switch name="fbw/pitch/alpha-switched">
 			<default value="aero/alpha-deg"/>
 			<test value="0">
 				position/wow eq 1
 			</test>
 		</switch>
-		
+
 		<lag_filter name="fbw/pitch/alpha-lag">
 			<input>fbw/pitch/alpha-switched</input>
 			<c1>4.0</c1>
 		</lag_filter>
-		
+
 		<fcs_function name="fbw/pitch/alpha-pitch-feed">
 			<function>
 				<table>
@@ -536,7 +536,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/elevator-modified-min">
 			<function>
 				<table>
@@ -549,7 +549,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/elevator-modified">
 			<function>
 				<product>
@@ -585,12 +585,12 @@
 				<max>1.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<summer name="fbw/pitch/raw-g-command">
 			<input>fbw/pitch/elevator-modified</input>
 			<input>fbw/pitch/alpha-pitch-feed</input>
 		</summer>
-		
+
 		<switch name="fbw/pitch/g-max">
 			<default value="9.5"/>
 			<test logic="AND" value="7.5">
@@ -650,7 +650,7 @@
 				</abs>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/g-command">
 			<function>
 				<sum>
@@ -673,7 +673,7 @@
 				<max>fbw/pitch/g-max</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/pitch/c1">
 			<function>
 				<table>
@@ -690,14 +690,14 @@
 			<input>fbw/pitch/g-command</input>
 			<c1>fbw/pitch/c1</c1>
 		</lag_filter>
-		
+
 		<switch name="fbw/pitch/g-demand">
 			<default value="fbw/pitch/g-command-lag"/>
 			<test value="fbw/ap/g-cmd">
 				fbw/ap/pitch-enabled eq 1
 			</test>
 		</switch>
-		
+
 		<pure_gain name="fbw/pitch/pilot-gz">
 			<input>accelerations/Nz</input>
 			<gain>1.0</gain>
@@ -713,12 +713,12 @@
 			<input>accelerations/Nz</input>
 			<c1>50</c1>
 		</lag_filter>
-		
+
 		<summer name="fbw/pitch/g-error">
 			<input>fbw/pitch/instrumented-g</input>
 			<input>-fbw/pitch/g-demand</input>
 		</summer>
-		
+
 		<switch name="fbw/pitch/g-trigger">
 			<default value="0"/>
 			<test value="-1">
@@ -729,7 +729,7 @@
 				fbw/pitch/q-demand ge 0.999
 			</test>
 		</switch>
-		
+
 		<pid name="fbw/pitch/q-demand">
 			<input>fbw/pitch/g-error</input>
 			<kp>fbw/pitch/g-p-gain</kp>
@@ -741,7 +741,7 @@
 				<max>1.0</max>
 			</clipto>
 		</pid>
-		
+
 		<fcs_function name="fbw/pitch/q-error">
 			<function>
 				<difference>
@@ -756,12 +756,12 @@
 				</difference>
 			</function>
 		</fcs_function>
-		
+
 		<pure_gain name="fbw/pitch/q-p"> <!-- Driver -->
 			<input>fbw/pitch/q-error</input>
 			<gain>fbw/pitch/q-p-gain</gain>
 		</pure_gain>
-		
+
 		<pid name="fbw/pitch/q-d"> <!-- Damper -->
 			<input>velocities/q-rad_sec</input>
 			<kp>0.0</kp>
@@ -772,7 +772,7 @@
 				<max>1.0</max>
 			</clipto>
 		</pid>
-		
+
 		<summer name="fbw/pitch-output">
 			<input>fbw/pitch/q-p</input>
 			<input>fbw/pitch/q-d</input>
@@ -781,11 +781,11 @@
 				<max>0.64</max>
 			</clipto>
 		</summer>
-	
+
 	</channel>
-	
+
 	<channel name="FBW: Yaw">
-		
+
 		<summer name="fcs/rudder-sum">
 			<input>fbw/yaw/rudder-nul</input>
 			<input>fbw/yaw/rudder-trim-nul</input>
@@ -794,7 +794,7 @@
 				<max>1.0</max>
 			</clipto>
 		</summer>
-		
+
 		<fcs_function name="fbw/yaw/rudder-min">
 			<function>
 				<table>
@@ -808,7 +808,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/yaw/rudder-max">
 			<function>
 				<table>
@@ -822,7 +822,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<pure_gain name="fbw/yaw/rudder-cmd">
 			<input>fcs/rudder-sum</input>
 			<gain>1.0</gain>
@@ -831,14 +831,14 @@
 				<max>fbw/yaw/rudder-max</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<switch name="fbw/yaw/gear">
 			<default value="0"/>
 			<test logic="OR" value="1">
 				gear/gear-pos-norm eq 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fbw/yaw/l-f">
 			<function>
 				<product>
@@ -867,12 +867,12 @@
 				</product>
 			</function>
 		</fcs_function>
-		
+
 		<washout_filter name="fbw/yaw/r-washout">
 			<input>velocities/r-rad_sec</input>
 			<c1>0.5</c1>
 		</washout_filter>
-		
+
 		<pure_gain name="fbw/yaw/yd-p">
 			<input>fbw/yaw/r-washout</input>
 			<gain>fbw/yaw/yd-p-gain</gain>
@@ -881,7 +881,7 @@
 				<max>0.5</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<fcs_function name="fbw/yaw/rudder-fixed">
 			<function>
 				<sum>
@@ -897,19 +897,19 @@
 				<max>1.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<lag_filter name="fbw/yaw/rudder-lag">
 			<input>fbw/yaw/rudder-fixed</input>
 			<c1>3.8</c1>
 		</lag_filter>
-		
+
 		<switch name="fbw/yaw/aileron-ari-input">
 			<default value="fbw/roll/aileron-modified"/>
 			<test value="0">
 				fbw/ap/roll-enabled eq 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fbw/yaw/beta-cmd">
 			<function>
 				<sum>
@@ -943,7 +943,7 @@
 				</sum>
 			</function>
 		</fcs_function>
-		
+
 		<scheduled_gain name="fbw/yaw/beta-scheduled">
 			<input>aero/beta-rad</input>
 			<table>
@@ -954,17 +954,17 @@
 				</tableData>
 			</table>
 		</scheduled_gain>
-		
+
 		<lag_filter name="fbw/yaw/beta-lag">
 			<input>fbw/yaw/beta-scheduled</input>
 			<c1>7.5</c1>
 		</lag_filter>
-		
+
 		<summer name="fbw/yaw/beta-error">
 			<input>fbw/yaw/beta-lag</input>
 			<input>-fbw/yaw/beta-cmd</input>
 		</summer>
-		
+
 		<pure_gain name="fbw/yaw/beta-p">
 			<input>fbw/yaw/beta-error</input>
 			<gain>fbw/yaw/beta-p-gain</gain>
@@ -973,7 +973,7 @@
 				<max>1.0</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<pid name="fbw/yaw/beta-d">
 			<input>fbw/yaw/beta-lag</input>
 			<kp>0.0</kp>
@@ -984,7 +984,7 @@
 				<max>1.0</max>
 			</clipto>
 		</pid>
-		
+
 		<summer name="fbw/yaw/beta-pd">
 			<input>fbw/yaw/beta-p</input>
 			<input>fbw/yaw/beta-d</input>
@@ -993,13 +993,13 @@
 				<max>1.0</max>
 			</clipto>
 		</summer>
-		
+
 		<summer name="fbw/yaw/sum">
 			<input>fbw/yaw/yd-p</input>
 			<input>fbw/yaw/beta-pd</input>
 			<input>fbw/yaw/l-f</input>
 		</summer>
-		
+
 		<fcs_function name="fbw/yaw/passive">
 			<function>
 				<interpolate1d>
@@ -1009,7 +1009,7 @@
 				</interpolate1d>
 			</function>
 		</fcs_function>
-		
+
 		<switch name="fbw/yaw-output">
 			<default value="fbw/yaw/sum"/>
 			<test value="fcs/rudder-sum">
@@ -1023,11 +1023,11 @@
 				<max>fbw/yaw/rudder-max</max>
 			</clipto>
 		</switch>
-	
+
 	</channel>
-	
+
 	<channel name="FBW: Auto slats based on alpha">
-		
+
 		<fcs_function name="fbw/slat/fully-extended-max-mn">
 			<function>
 				<table>
@@ -1041,7 +1041,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/slat/partially-extended-max-mn">
 			<function>
 				<table>
@@ -1055,7 +1055,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/slat/extension-aoa">
 			<function>
 				<table>
@@ -1076,7 +1076,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<fcs_function name="fbw/slat/retraction-aoa">
 			<function>
 				<table>
@@ -1097,7 +1097,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<lead_lag_filter name="fbw/slat/alpha-leadlag">
 			<input>fbw/pitch/alpha-switched</input>
 			<c1>1.09</c1>
@@ -1105,7 +1105,7 @@
 			<c3>0.78</c3>
 			<c4>1.0</c4>
 		</lead_lag_filter>
-		
+
 		<fcs_function name="fbw/slat/extension-calc">
 			<function>
 				<table>
@@ -1121,7 +1121,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<switch name="fbw/slat/active">
 			<default value="fbw/slat/active"/>
 			<test logic="OR" value="0">
@@ -1135,7 +1135,7 @@
 				gear/gear-pos-norm le 0.3
 			</test>
 		</switch>
-		
+
 		<switch name="fbw/slat-output">
 			<default value="fbw/slat/extension-calc"/>
 			<test logic="OR" value="0">
@@ -1145,11 +1145,11 @@
 				fbw/slat/active le 0
 			</test>
 		</switch>
-	
+
 	</channel>
-	
+
 	<channel name="Elevons">
-		
+
 		<fcs_function name="fcs/elevon-droop">
 			<function>
 				<table>
@@ -1161,7 +1161,7 @@
 				</table>
 			</function>
 		</fcs_function>
-		
+
 		<switch name="fcs/roll-input">
 			<default value="fbw/roll-output"/>
 			<test value="fbw/roll/aileron-nul">
@@ -1172,7 +1172,7 @@
 				<max>1.0</max>
 			</clipto>
 		</switch>
-		
+
 		<switch name="fcs/roll-inner-input">
 			<default value="fbw/roll-inner-output"/>
 			<test value="fbw/roll/aileron-nul">
@@ -1183,7 +1183,7 @@
 				<max>1.0</max>
 			</clipto>
 		</switch>
-		
+
 		<switch name="fcs/pitch-input">
 			<default value="fbw/pitch-output"/>
 			<test value="fcs/elevator-sum">
@@ -1194,17 +1194,17 @@
 				<max>1.0</max>
 			</clipto>
 		</switch>
-		
+
 		<pure_gain name="fcs/roll-pos-deg">
 			<input>fcs/roll-input</input>
 			<gain>25.0</gain>
 		</pure_gain>
-		
+
 		<pure_gain name="fcs/roll-inner-pos-deg">
 			<input>fcs/roll-inner-input</input>
 			<gain>25.0</gain>
 		</pure_gain>
-		
+
 		<pure_gain name="fcs/pitch-pos-deg">
 			<input>fcs/pitch-input</input>
 			<gain>25.0</gain>
@@ -1213,7 +1213,7 @@
 				<max>16.0</max>
 			</clipto>
 		</pure_gain>
-		
+
 		<fcs_function name="fcs/elevon-1L-cmd-deg">
 			<function>
 				<ifthen>
@@ -1233,13 +1233,13 @@
 				<max>16.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<actuator name="fcs/elevon-1L-pos-deg">
 			<input>fcs/elevon-1L-cmd-deg</input>
 			<rate_limit>100</rate_limit>
 			<lag>26.7</lag>
 		</actuator>
-		
+
 		<fcs_function name="fcs/elevon-1R-cmd-deg">
 			<function>
 				<ifthen>
@@ -1262,13 +1262,13 @@
 				<max>16.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<actuator name="fcs/elevon-1R-pos-deg">
 			<input>fcs/elevon-1R-cmd-deg</input>
 			<rate_limit>100</rate_limit>
 			<lag>26.7</lag>
 		</actuator>
-		
+
 		<fcs_function name="fcs/elevon-2L-cmd-deg">
 			<function>
 				<ifthen>
@@ -1288,13 +1288,13 @@
 				<max>16.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<actuator name="fcs/elevon-2L-pos-deg">
 			<input>fcs/elevon-2L-cmd-deg</input>
 			<rate_limit>100</rate_limit>
 			<lag>26.7</lag>
 		</actuator>
-		
+
 		<fcs_function name="fcs/elevon-2R-cmd-deg">
 			<function>
 				<ifthen>
@@ -1317,17 +1317,17 @@
 				<max>16.0</max>
 			</clipto>
 		</fcs_function>
-		
+
 		<actuator name="fcs/elevon-2R-pos-deg">
 			<input>fcs/elevon-2R-cmd-deg</input>
 			<rate_limit>100</rate_limit>
 			<lag>26.7</lag>
 		</actuator>
-	
+
 	</channel>
-	
+
 	<channel name="Rudder">
-		
+
 		<switch name="fcs/yaw-input">
 			<default value="fbw/yaw-output"/>
 			<test logic="OR" value="fcs/rudder-sum">
@@ -1339,30 +1339,30 @@
 				<max>1.0</max>
 			</clipto>
 		</switch>
-		
+
 		<pure_gain name="fcs/yaw-input-deg">
 			<input>fcs/yaw-input</input>
 			<gain>25.0</gain>
 		</pure_gain>
-		
+
 		<switch name="fcs/yaw-input-deg-hyd">
 			<default value="0"/>
 			<test value="fcs/yaw-input-deg">
 				systems/hydraulics/number2-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<actuator name="rubbish/rudder-pos-deg">
 			<input>fcs/yaw-input-deg-hyd</input>
 			<rate_limit>95</rate_limit>
 			<lag>24.7</lag>
 			<output>fcs/rudder-pos-deg</output>
 		</actuator>
-	
+
 	</channel>
-	
+
 	<channel name="Nose Wheel">
-		
+
 		<switch name="fcs/dirav-enabled">
 			<default value="0"/>
 			<test logic="AND" value="1">
@@ -1370,7 +1370,7 @@
 				systems/hydraulics/number2-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fcs/steer-function">
 			<function>
 				<product>
@@ -1390,24 +1390,24 @@
 				</product>
 			</function>
 		</fcs_function>
-		
+
 		<actuator name="fcs/steer-deg">
 			<input>fcs/steer-function</input>
 			<rate_limit>140</rate_limit>
 			<output>fcs/steer-pos-deg</output>
 		</actuator>
-	
+
 	</channel>
-	
+
 	<channel name="Slats">
-		
+
 		<switch name="fcs/slat-pos-rate">
 			<default value="0.0"/>
 			<test value="0.512612418">
 				systems/hydraulics/number1-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<fcs_function name="fcs/slat-cmd">
 			<function>
 				<max>
@@ -1416,19 +1416,19 @@
 				</max>
 			</function>
 		</fcs_function>
-		
+
 		<actuator name="fcs/slat-actuator">
 			<input>fcs/slat-cmd</input>
 			<rate_limit>fcs/slat-pos-rate</rate_limit>
 		</actuator>
-		
+
 		<pure_gain name="fcs/slat-outer">
 			<input>fcs/slat-actuator</input>
 			<gain>30.0</gain>
 			<output>fcs/slat-1L-pos-deg</output>
 			<output>fcs/slat-1R-pos-deg</output>
 		</pure_gain>
-		
+
 		<aerosurface_scale name="fcs/slat-outer-norm">
 			<input>fcs/slat-outer</input>
 			<domain>
@@ -1440,14 +1440,14 @@
 				<max>1.0</max>
 			</range>
 		</aerosurface_scale>
-		
+
 		<pure_gain name="fcs/slat-inner">
 			<input>fcs/slat-actuator</input>
 			<gain>17.5</gain>
 			<output>fcs/slat-2L-pos-deg</output>
 			<output>fcs/slat-2R-pos-deg</output>
 		</pure_gain>
-		
+
 		<aerosurface_scale name="fcs/slat-inner-norm">
 			<input>fcs/slat-inner</input>
 			<domain>
@@ -1459,16 +1459,16 @@
 				<max>1.0</max>
 			</range>
 		</aerosurface_scale>
-		
+
 		<summer name="fcs/slat-norm-sum">
 			<input>fcs/slat-outer-norm</input>
 			<input>fcs/slat-inner-norm</input>
 		</summer>
-	
+
 	</channel>
-	
+
 	<channel name="Landing Gear">
-		
+
 		<switch name="fcs/gear-cmd-norm">
 			<default value="gear/gear-pos-norm"/> <!-- hyd not avail, and emergency extension not commanded = stuck at present position -->
 			<test logic="OR" value="1">
@@ -1479,7 +1479,7 @@
 				systems/hydraulics/number2-system-available eq 1 <!-- secours extension -->
 			</test>
 		</switch>
-		
+
 		<kinematic name="rubbish/gear-pos-norm">
 			<input>fcs/gear-cmd-norm</input>
 			<traverse>
@@ -1494,18 +1494,18 @@
 			</traverse>
 			<output>gear/gear-pos-norm</output>
 		</kinematic>
-	
+
 	</channel>
-	
+
 	<channel name="Brakes">
-		
+
 		<switch name="gear/brake-parking">
 			<default value="/controls/gear/brake-parking"/>
 			<test logic="OR" value="0">
 				systems/hydraulics/number2-system-available eq 0
 			</test>
 		</switch>
-		
+
 		<switch name="gear/brake-left">
 			<default value="/controls/gear/brake-left"/>
 			<test logic="OR" value="0">
@@ -1513,7 +1513,7 @@
 				systems/hydraulics/number2-system-available eq 0
 			</test>
 		</switch>
-		
+
 		<switch name="gear/brake-right">
 			<default value="/controls/gear/brake-right"/>
 			<test logic="OR" value="0">
@@ -1521,7 +1521,7 @@
 				systems/hydraulics/number2-system-available eq 0
 			</test>
 		</switch>
-		
+
 		<summer name="fcs/left-brake-summer">
 			<input>gear/brake-left</input>
 			<input>gear/brake-parking</input>
@@ -1530,12 +1530,12 @@
 				<max>1</max>
 			</clipto>
 		</summer>
-		
+
 		<switch name="rubbish/left-brake-cmd-norm">
 			<default value="fcs/left-brake-summer"/>
 			<output>fcs/left-brake-cmd-norm</output>
 		</switch>
-		
+
 		<summer name="fcs/right-brake-summer">
 			<input>gear/brake-right</input>
 			<input>gear/brake-parking</input>
@@ -1544,22 +1544,22 @@
 				<max>1</max>
 			</clipto>
 		</summer>
-		
+
 		<switch name="rubbish/right-brake-cmd-norm">
 			<default value="fcs/right-brake-summer"/>
 			<output>fcs/right-brake-cmd-norm</output>
 		</switch>
 	</channel>
-	
+
 	<channel name="Airbrake">
-		
+
 		<switch name="fcs/airbrake-upper-hyd">
 			<default value="0"/>
 			<test logic="OR" value="/controls/flight/speedbrake">
 				systems/hydraulics/number1-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<kinematic name="fcs/airbrake-upper-k">
 			<input>fcs/airbrake-upper-hyd</input>
 			<traverse>
@@ -1573,12 +1573,12 @@
 				</setting>
 			</traverse>
 		</kinematic>
-		
+
 		<pure_gain name="fcs/airbrake-upper">
 			<input>fcs/airbrake-upper-k</input>
 			<gain>55.0</gain>
 		</pure_gain>
-		
+
 		<aerosurface_scale name="fcs/airbrake-upper-norm">
 			<input>fcs/airbrake-upper</input>
 			<domain>
@@ -1590,14 +1590,14 @@
 				<max>1.0</max>
 			</range>
 		</aerosurface_scale>
-		
+
 		<switch name="fcs/airbrake-lower-hyd">
 			<default value="0"/>
 			<test logic="OR" value="/controls/flight/speedbrake">
 				systems/hydraulics/number1-system-available eq 1
 			</test>
 		</switch>
-		
+
 		<kinematic name="fcs/airbrake-lower-k">
 			<input>fcs/airbrake-lower-hyd</input>
 			<traverse>
@@ -1611,12 +1611,12 @@
 				</setting>
 			</traverse>
 		</kinematic>
-		
+
 		<pure_gain name="fcs/airbrake-lower">
 			<input>fcs/airbrake-lower-k</input>
 			<gain>68.0</gain>
 		</pure_gain>
-		
+
 		<aerosurface_scale name="fcs/airbrake-lower-norm">
 			<input>fcs/airbrake-lower</input>
 			<domain>
@@ -1628,12 +1628,12 @@
 				<max>1.0</max>
 			</range>
 		</aerosurface_scale>
-		
+
 		<summer name="fcs/airbrake-norm-sum">
 			<input>fcs/airbrake-upper-norm</input>
 			<input>fcs/airbrake-lower-norm</input>
 		</summer>
-	
+
 	</channel>
 
 </system>

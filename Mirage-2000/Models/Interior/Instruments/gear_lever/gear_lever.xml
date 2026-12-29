@@ -11,12 +11,8 @@
   <animation>
     <type>material</type>
     <object-name>gear_lever.GearLever</object-name>
-    <condition>
-      <not>
-        <property>sim/rendering/rembrandt/enabled</property>
-      </not>
-    </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0.13 </red>
       <green> 0.13 </green>
       <blue>  0.13 </blue>

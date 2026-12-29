@@ -60,21 +60,7 @@ var InitListener = setlistener("/sim/signals/fdm-initialized", func() {
 var _mainInitLoop = func() {
 	hack.init();
 	# Loop Updated inside
-	#print("Electrical ... Check");
-	electrics.Electrical_init();
-
-	# Loop Updated inside
-	#print("Fuel ... Check");
-	#fuel.Fuel_init();
-
-	# Loop Updated below
-	# print("Stability Augmentation System ... Check");
-	# mirage2000.init_SAS();
-
-	print("Intrumentation ... Check");
-	instrumentation.initIns();
-
-	#print("Radar ... Check");
+	electrics.electricalInit();
 
 	print("Flight Director ... Check");
 	mirage2000.initAutopilot();
@@ -96,8 +82,6 @@ var _mainInitLoop = func() {
 	viewMissile.init_missile_view();
 
 	environment.environment();
-	#Should be replaced by an object creation
-	#settimer(func() {mirage2000.createMap();},10);
 
 	bingo_calculator = instrumentation.BingoCalculator.new();
 	bingo_calculator.update();
@@ -123,36 +107,27 @@ var _updateMain = func {
 	settimer(mirage2000._updateFunction, 0);
 }
 
-#This update function needs to be re-done properly
+# Endless loop update function
+# The timing has a small fraction addition of +0.001 so that not e.g. 0.25 and 0.5 not happen at
+# once every second time -> spread a bit
 var _updateFunction = func() {
-	AbsoluteTime = getprop("/sim/time/elapsed-sec");
-	#Things to update, order by refresh rate.
-
-	########################### rate 0
-	# mirage2000.Update_SAS(); #we need to check what is still here, and what we can convert in xml
-
-	#	 if (getprop("payload/armament/es/flags/deploy-id-10")!= nil) {
-	#		 setprop("instrumentation/ejection/force", 7-5*getprop("payload/armament/es/flags/deploy-id-10"));
-	#	 } else {
-	#		 setprop("instrumentation/ejection/force", 7);
-	#	 }
+	absolute_time = getprop("/sim/time/elapsed-sec");
 
 	################## Rate 0.1 ##################
-	if (AbsoluteTime - myFramerate.a > 0.1) {
+	if (absolute_time - myFramerate.a > 0.101) {
 		call(mirage2000.theShakeEffect,nil,nil,nil, myErr);
-		myFramerate.a = AbsoluteTime;
+		myFramerate.a = absolute_time;
 	}
 
 	################## Rate 0.25 ##################
-	if (AbsoluteTime - myFramerate.b > 0.25) {
+	if (absolute_time - myFramerate.b > 0.251) {
 		mirage2000.Intake_pelles();
 		instrumentation.checkStallWarning();
-		myFramerate.b = AbsoluteTime;
+		myFramerate.b = absolute_time;
 	}
 
-
 	################## rate 0.5 ###############################
-	if (AbsoluteTime - myFramerate.c > 0.5) {
+	if (absolute_time - myFramerate.c > 0.501) {
 		#call(m2000_load.Encode_Load,nil,nil,nil, myErr);
 		call(m2000_mp.Encode_Bool,nil,nil,nil, myErr);
 		bingo_calculator.update(); # needs high frequency due to blinking
@@ -163,21 +138,23 @@ var _updateFunction = func() {
 		#if (size(myErr)>0) {
 		#	#debug.printerror(myErr);
 		#}
-		myFramerate.c = AbsoluteTime;
+		myFramerate.c = absolute_time;
 	}
 
-
 	###################### rate 1 ###########################
-	if (AbsoluteTime - myFramerate.d > 1) {
+	if (absolute_time - myFramerate.d > 1.001) {
 		#call(mirage2000.fuel_managment,nil,nil,nil, myErr);
-		myFramerate.d = AbsoluteTime;
+		myFramerate.d = absolute_time;
 		mp_messaging();
 		_checkGroundModeNWS();
 		updateAutopilot();
+		updateAutopilotButtonLights();
+		electrics.updateElectrical(absolute_time);
+		instrumentation.updateGearBoxProps();
 	}
 
 	###################### rate 1.5 ###########################
-	if (AbsoluteTime - myFramerate.e > 1.5) {
+	if (absolute_time - myFramerate.e > 1.501) {
 		call(environment.environment,nil,nil,nil, myErr);
 		if (size(myErr)>0) {
 			#debug.printerror(myErr);
@@ -187,14 +164,15 @@ var _updateFunction = func() {
 		 #debug.printerror(myErr);
 		}
 
-		myFramerate.e = AbsoluteTime;
+		myFramerate.e = absolute_time;
 	}
 
 	###################### rate 2 ###########################
-	if (AbsoluteTime - myFramerate.f > 2) {
+	if (absolute_time - myFramerate.f > 2.001) {
 		instrumentation.checkConfigurationCategory();
+		instrumentation.updateTacanProps();
 
-		myFramerate.f = AbsoluteTime;
+		myFramerate.f = absolute_time;
 	}
 
 	# Update at the end

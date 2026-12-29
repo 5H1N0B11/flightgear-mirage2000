@@ -41,90 +41,60 @@ var BingoCalculator = {
 };
 
 
-var gearBox = func() {
+var updateGearBoxProps = func() {
     # Gear green Light management
     var energy = getprop("/systems/electrical/outputs/instrument-lights");
-    if (getprop("/gear/gear[2]/position-norm") == 1 and energy)
-    {
+    if (getprop("/gear/gear[2]/position-norm") == 1 and energy) {
         setprop("/instrumentation/gearBox/rightgear", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/rightgear", 0);
     }
 
-    if (getprop("/gear/gear[1]/position-norm") == 1 and energy)
-    {
+    if (getprop("/gear/gear[1]/position-norm") == 1 and energy) {
         setprop("/instrumentation/gearBox/leftgear", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/leftgear", 0);
     }
 
-    if (getprop("/gear/gear[0]/position-norm") == 1 and energy)
-    {
+    if (getprop("/gear/gear[0]/position-norm") == 1 and energy) {
         setprop("/instrumentation/gearBox/nozegear", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/nozegear", 0);
     }
 
     # Gear Red Light
-    if (energy and getprop("/gear/gear[0]/position-norm") != 1 and getprop("/gear/gear[0]/position-norm") != 0)
-    {
+    if (energy and getprop("/gear/gear[0]/position-norm") != 1 and getprop("/gear/gear[0]/position-norm") != 0) {
         setprop("/instrumentation/gearBox/gearRed", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/gearRed", 0);
     }
 
     # AirBrakes
-    if (energy and getprop("/fdm/jsbsim/fcs/airbrake-norm-sum") != 0)
-    {
+    if (energy and getprop("/fdm/jsbsim/fcs/airbrake-norm-sum") != 0) {
         setprop("/instrumentation/gearBox/AirBrakes", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/AirBrakes", 0);
     }
 
     # Brakes
-    if (energy and getprop("/controls/gear/brake-left") != 0)
-    {
+    if (energy and getprop("/controls/gear/brake-left") != 0) {
         setprop("/instrumentation/gearBox/brakes", 1);
-    }
-    else
-    {
+    } else {
         setprop("/instrumentation/gearBox/brakes", 0);
     }
 }
 
-var Tacan = func() {
-    if (getprop("instrumentation/tacan/frequencies/selected-channel[4]") == "X")
-    {
-        setprop("instrumentation/tacan/frequencies/XPos", 1);
-    }
-    else
-    {
-        setprop("instrumentation/tacan/frequencies/XPos", -1);
-    }
+var updateTacanProps = func() {
+	if (getprop("instrumentation/tacan/frequencies/selected-channel[4]") == "X") {
+		setprop("instrumentation/tacan/frequencies/XPos", 1);
+	} else {
+		setprop("instrumentation/tacan/frequencies/XPos", -1);
+	}
 }
 
 
-var initIns = func()
-{
-    gearBox();
-    Tacan();
+#Light Stuff can be considered as a part of the instrumentation
 
-    settimer(initIns, 1.);
-}
-
-#Light Stuff can be considered as a part of the instrumentation--------------------------------------------------------
-#----------------------------------------------------- Actual code--------------------------------------------------------
-#----------------------------------------------------------------------------------------------------------------
 var strobe_switch = props.globals.getNode("/systems/electrical/outputs/strobe", 1);
 aircraft.light.new("/sim/model/lights/strobe", [0.03, 1.5], strobe_switch);
 
@@ -151,18 +121,6 @@ var encodeLight = func() {
     var mycomp = strobe_switch.getValue() ~ strobe2_switch.getValue() ~ tailLight_switch.getValue() ~ position_switch.getValue() ~ formation_switch.getValue() ~ landing1_switch.getValue();
     var myIntBool = bits.value(mycomp);
     setprop("sim/multiplay/generic/int[8]", myIntBool);
-}
-#----------------------------------------------------------------------------------------------------------------#----------------------------------------------------------------------------------------------------------------#----------------------------------------------------------------------------------------------------------------
-#Was before in the file named : MiscRwr.nas
-var activate_ECM = func() {
-    if (getprop("instrumentation/ecm/on-off") != "true" )
-    {
-        setprop("instrumentation/ecm/on-off", "true");
-    }
-    else
-    {
-        setprop("instrumentation/ecm/on-off", "false");
-    }
 }
 
 var checkStallWarning = func() {

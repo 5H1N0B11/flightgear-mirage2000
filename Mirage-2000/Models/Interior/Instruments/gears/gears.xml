@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <PropertyList>
-
   <path>gears.ac</path>
   <animation>
     <!-- object name in ac file -->
@@ -42,8 +41,6 @@
     </emission>
   </animation>
 
-
-
   <animation>
     <type>material</type>
     <object-name>gears.texte</object-name>
@@ -63,6 +60,7 @@
       <property>/instrumentation/gearBox/AirBrakes</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   1.00 </red>
       <green> 0.85 </green>
       <blue>  0</blue>
@@ -88,6 +86,7 @@
       <property>/controls/flight/nws-enabled</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0 </red>
       <green> 0.80 </green>
       <blue>  1.00</blue>
@@ -112,6 +111,7 @@
       <property>/instrumentation/gearBox/gearRed</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   1 </red>
       <green> 0 </green>
       <blue>  0 </blue>
@@ -136,6 +136,7 @@
       <property>/instrumentation/gearBox/nozegear</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0 </red>
       <green> 1 </green>
       <blue>  0 </blue>
@@ -160,6 +161,7 @@
       <property>/instrumentation/gearBox/leftgear</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0 </red>
       <green> 1 </green>
       <blue>  0 </blue>
@@ -184,6 +186,7 @@
       <property>/instrumentation/gearBox/rightgear</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0 </red>
       <green> 1 </green>
       <blue>  0 </blue>
@@ -208,6 +211,7 @@
       <property>/instrumentation/gearBox/brakes</property>
     </condition>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   1.00 </red>
       <green> 0.85 </green>
       <blue>  0 </blue>

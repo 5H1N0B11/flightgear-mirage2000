@@ -705,7 +705,6 @@ var VTM = {
 	},
 
 	_updateRadarTexts: func(radar_mode_root_name, radar_mode_name) {
-		# this is fictional based on radar2.nas->radar_mode_toggle(). In the real screen it reads e.g. "MRF"
 		me.radar_left_text.updateText(radar_mode_root_name~"-"~radar_mode_name);
 
 		me.radar_b_bars.updateText("<"~radar_system.apg68Radar.getBars());
