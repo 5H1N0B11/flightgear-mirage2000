@@ -36,7 +36,7 @@ var COLOR_LIGHT_BLUE = [0.2, 0.6, 1];
 
 # autopilot
 var BTN_PA = "PA";
-var BTN_STBY = "STBY";
+var BTN_STBY = "STBY"; # virtual button - the paddle on the stick
 var BTN_ALT = "ALT"; # hold the current altitude
 var BTN_ALT_AFF = "ALT_AFF"; # hold the altitude assigned
 var BTN_APP = "APP"; # approach

@@ -16,7 +16,7 @@ var Common = {
 			cursor_dy        : "controls/displays/cursor-slew-y-delta",
 			cursor_clicked   : "controls/displays/cursor-click",
 			hdg_magnetic     : "/orientation/heading-magnetic-deg",
-			hdg_true         : "/orientation/heading-deg",
+			hdg_true         : "/orientation/true-heading-deg",
 			show_true_north  : "/instrumentation/efis/mfd/true-north",
 			ias              : "/velocities/airspeed-kt",
 			mach             : "/velocities/mach",
