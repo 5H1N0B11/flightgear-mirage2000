@@ -1,5 +1,8 @@
-202x-xx-xx
+2026-12-29
 ====================================================================
+Point release with a lot of updates across many systems.
+
+Contributors: Rick Gruber-Riemer, Richard Harrison, Octal450
 
 Flight modes overhaul:
 - More aligned with pilots manual
@@ -10,9 +13,32 @@ Flight modes overhaul:
 Weapons & Armament:
 - AS37A Armat anti-radiation missile is now working (ficitve)
 - CCIP vs. CCRP is automatically chosen (previously on PPA screen)
+- Updated to OPRF libraries as per newest versions in 2026
+- Make sure the RWR can run in background also without being shown in display-system
 
 Flight Control & Systems:
 - Nose Wheel Steering can be enabled/disabled
+- Improve autopilot backend
+
+MFD (Multi-Function Display):
+- EADI and EHSI now implemented from scratch and adapted more to original pictures
+- Introduce a new hub page for navigation
+- VTM: spotted vs. designated target now have own symbol - and are different from targets found by radar
+- Added a configuration page to the MFD
+- Extended the display system to allow all pages to appear on both the left and right side
+
+Documentation:
+- Updated with changed existing features (e.g. flight modes, updated MFD content) and new features like the reworked autopilot.
+- Updated the description of the different variants of the M2000 - incl. status maintenance and whether experimental
+- Added more references (YouTube, books, articles)
+
+Misc:
+- Added the -D with a inherited and update glTF cockpit - only for testing in NEXT (experimental)
+- Removed scripted control of head/view position depending on flight mode etc.
+- Moved the source of the manual to another repo to reduce download size and reduce potential confusion by pilots
+- Make more cockpit displays cold and dark when there is no instrument-light current
+- added key bindings for headtracker
+
 
 2025-10-10
 ====================================================================
