@@ -50,6 +50,7 @@
     <object-name>cond.lampeC-ON</object-name>
     <object-name>cond.lampeF-ON</object-name>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   2 </red>
       <green> 2 </green>
       <blue>  2 </blue>
@@ -60,6 +61,7 @@
     <object-name>cond.lampeC-OFF</object-name>
     <object-name>cond.lampeF-OFF</object-name>
     <emission>
+      <factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
       <red>   0.2 </red>
       <green> 0.2 </green>
       <blue>  0.2 </blue>

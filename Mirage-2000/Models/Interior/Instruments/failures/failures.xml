@@ -250,6 +250,7 @@
 		<object-name>failures.ambreC9</object-name>
 		<object-name>failures.ambreD9</object-name>
 		<emission>
+			<factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
 			<red>   1 </red>
 			<green> 0 </green>
 			<blue>  0 </blue>
@@ -303,6 +304,7 @@
 		<object-name>failures.jauneC9</object-name>
 		<object-name>failures.jauneD9</object-name>
 		<emission>
+			<factor-prop>/systems/electrical/outputs/instrument-lights</factor-prop>
 			<red>   1 </red>
 			<green> 1 </green>
 			<blue>  0 </blue>
@@ -320,36 +322,53 @@
 		</condition>
 	</animation>
 
-	<!-- charges configuration category mismatch -->
-	<animation>
+	<animation><!-- CONF charges configuration category mismatch -->
 		<type>select</type>
 		<object-name>failures.jauneE6</object-name>
 		<condition>
-			<greater-than>
-				<property>/instrumentation/failures-panel/conf-cat-mismatch</property>
-				<value>0</value>
-			</greater-than>
+			<and>
+				<greater-than>
+					<property>/instrumentation/failures-panel/conf-cat-mismatch</property>
+					<value>0</value>
+				</greater-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- PARK -->
 		<type>select</type>
 		<object-name>failures.ambreE8</object-name>
 		<condition>
-			<property>/controls/gear/brake-parking</property>
+			<and>
+				<property>/controls/gear/brake-parking</property>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- CAB P -->
 		<type>select</type>
 		<object-name>failures.ambreA5</object-name>
 		<condition>
-			<not>
-			<equals>
-				<property>/sim/model/door-positions/crew/position-norm</property>
-				<value>0</value>
-			</equals>
-			</not>
+			<and>
+				<not>
+					<equals>
+						<property>/sim/model/door-positions/crew/position-norm</property>
+						<value>0</value>
+					</equals>
+				</not>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
@@ -386,128 +405,190 @@
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- BATT -->
 		<type>select</type>
 		<object-name>failures.ambreA1</object-name>
 		<condition>
-			<not><property>/controls/switches/battery-switch</property></not>
+			<and>
+				<not><property>/controls/switches/battery-switch</property></not>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- TR -->
 		<type>select</type>
 		<object-name>failures.ambreB1</object-name>
 		<condition>
-			<not><property>/controls/switches/transformator-switch</property></not>
+			<and>
+				<not><property>/controls/switches/transformator-switch</property></not>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- ALT.1 -->
 		<type>select</type>
 		<object-name>failures.ambreC1</object-name>
 		<condition>
-			<or>
-			<not><property>/controls/switches/ALT1-switch</property></not>
-			<less-than>
-				<property>/systems/electrical/suppliers/ALT_1</property>
-				<value>115</value>
-			</less-than>
-			</or>
+			<and>
+				<or>
+					<not><property>/controls/switches/ALT1-switch</property></not>
+					<less-than>
+						<property>/systems/electrical/suppliers/ALT_1</property>
+						<value>115</value>
+					</less-than>
+				</or>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- ALT.2 -->
 		<type>select</type>
 		<object-name>failures.ambreD1</object-name>
 		<condition>
-			<or>
-			<not><property>/controls/switches/ALT2-switch</property></not>
-			<less-than>
-				<property>/systems/electrical/suppliers/ALT_2</property>
-				<value>115</value>
-			</less-than>
-			</or>
+			<and>
+				<or>
+					<not><property>/controls/switches/ALT2-switch</property></not>
+					<less-than>
+						<property>/systems/electrical/suppliers/ALT_2</property>
+						<value>115</value>
+					</less-than>
+				</or>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- HYD.1 -->
 		<type>select</type>
 		<object-name>failures.ambreA4</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/hydraulical/circuit1_press</property>
-				<value>195</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/hydraulical/circuit1_press</property>
+					<value>195</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- HYD.2 -->
 		<type>select</type>
 		<object-name>failures.ambreB4</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/hydraulical/circuit2_press</property>
-				<value>195</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/hydraulical/circuit2_press</property>
+					<value>195</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<animation>
+	<animation><!-- EMG HYD -->
 		<type>select</type>
 		<object-name>failures.ambreC4</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/hydraulical/circuit2_press</property>
-				<value>140</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/hydraulical/circuit2_press</property>
+					<value>140</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<!-- This is simplification with the EP-->
-	<animation>
+	<animation> <!-- EP simplification -->
 		<type>select</type>
 		<object-name>failures.ambreD4</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/hydraulical/circuit2_press</property>
-				<value>160</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/hydraulical/circuit2_press</property>
+					<value>160</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<!-- This is simplification with the BP(LP)-->
-	<animation>
+	<animation><!-- This is simplification with the BP(LP)-->
 		<type>select</type>
 		<object-name>failures.ambreA3</object-name> <!-- should be ambre : seems that the 3D uv is inverted -->
 		<condition>
-			<less-than>
-				<property>/systems/fuel/collector/pump-BP</property>
-				<value>825</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/fuel/collector/pump-BP</property>
+					<value>825</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<!-- This is simplification with the BPG (LLP)-->
-	<animation>
+	<animation><!-- This is simplification with the BPG (LLP)-->
 		<type>select</type>
 		<object-name>failures.jauneB3</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/fuel/collector/pump-BPG-function</property>
-				<value>500</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/fuel/collector/pump-BPG-function</property>
+					<value>500</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
-	<!-- This is simplification with the BPD (RLP)-->
-	<animation>
+	<animation><!-- This is simplification with the BPD (RLP)-->
 		<type>select</type>
 		<object-name>failures.jauneC3</object-name>
 		<condition>
-			<less-than>
-				<property>/systems/fuel/collector/pump-BPD-function</property>
-				<value>500</value>
-			</less-than>
+			<and>
+				<less-than>
+					<property>/systems/fuel/collector/pump-BPD-function</property>
+					<value>500</value>
+				</less-than>
+				<greater-than>
+					<property>/systems/electrical/outputs/instrument-lights</property>
+					<value>0.0</value>
+				</greater-than>
+			</and>
 		</condition>
 	</animation>
 
