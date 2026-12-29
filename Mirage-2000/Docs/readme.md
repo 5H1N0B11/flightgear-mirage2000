@@ -2,8 +2,8 @@
 
 ## Manuals
 
-* `mirage2000-old-manual.pdf`: A quite comprehensive manual in one Document. Is out-of-date in some areas (e.g. VTM, radar and weapons) but still useful.
-* `mirage2000-new-manual.pdf`: The new manual which over time will replace the old manual. But for now the content is concentrated around weapons management, radar etc. (which are the focus of current development).
+* `mirage2000-new-manual.pdf`: The updated reference. The new manual will over time replace the old manual and includes everything needed to operate the simulated Mirage 2000 variants.
+* `mirage2000-old-manual.pdf`: A quite comprehensive manual in one Document. Is out-of-date in many areas (e.g. VTM, radar and weapons) but still useful.
 
 ## Supporting Files for Pilots
 
