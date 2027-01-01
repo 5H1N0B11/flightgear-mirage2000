@@ -82,12 +82,12 @@ var FLIRCameraUpdater = {
             if (getprop("/aircraft/flir/locks/auto-track")) {
                 me.click_coord_cam = click_position;
                 setprop("/aircraft/flir/target/auto-track", 1);
-                logger.screen.white(sprintf("New tracking position at %d meter distance", distance_m));
+                screen.log.write(sprintf("New tracking position at %d meter distance", distance_m), 1, 1, 1);
             }
             else {
                 setprop("/aircraft/flir/target/auto-track", 0);
                 me.click_coord_cam = nil;
-                logger.screen.red("Press F6 to enable automatic tracking by FLIR camera");
+                screen.log.write("Press F6 to enable automatic tracking by FLIR camera", 1, 0, 0); # red
             }
         }));
 
@@ -95,10 +95,10 @@ var FLIRCameraUpdater = {
             setprop("/aircraft/flir/target/auto-track", 0);
             me.click_coord_cam = nil;
             if (n.getBoolValue()) {
-                logger.screen.green("Automatic tracking by FLIR camera enabled. Click on the terrain to start tracking.");
+                screen.log.write("Automatic tracking by FLIR camera enabled. Click on the terrain to start tracking.", 0, 1, 0); # green
             }
             else {
-                logger.screen.red("Automatic tracking by FLIR camera disabled");
+                screen.log.write("Automatic tracking by FLIR camera disabled", 1, 0, 0); # red
             }
         }));
     },
@@ -138,7 +138,7 @@ var FLIRCameraUpdater = {
 
     _get_flir_auto_updater: func (offset) {
         return func (roll_deg, pitch_deg, yaw, pitch) {
-            (yaw, pitch) = math_ext.get_yaw_pitch_body(roll_deg, pitch_deg, yaw, pitch, offset);
+            (yaw, pitch) = math_ext2.get_yaw_pitch_body(roll_deg, pitch_deg, yaw, pitch, offset);
 
             setprop("/aircraft/flir/target/yaw-deg", yaw);
             setprop("/aircraft/flir/target/pitch-deg", pitch);
@@ -150,8 +150,8 @@ var FLIRCameraUpdater = {
 
     _get_flir_computer: func (roll_deg, pitch_deg, heading) {
         return func (coords, target) {
-            var (position_2d, position) = math_ext.get_point(coords[0], coords[1], coords[2], roll_deg, pitch_deg, heading);
-            return math_ext.get_yaw_pitch_distance_inert(position_2d, position, target, heading);
+            var (position_2d, position) = math_ext2.get_point(coords[0], coords[1], coords[2], roll_deg, pitch_deg, heading);
+            return math_ext2.get_yaw_pitch_distance_inert(position_2d, position, target, heading);
         }
     }
 

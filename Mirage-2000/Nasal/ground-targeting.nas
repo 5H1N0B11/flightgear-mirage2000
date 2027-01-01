@@ -41,16 +41,13 @@ var createSpottedTarget = func() {
 	if (theSpottedTarget == nil){
 		screen.log.write("Creating spotted target can take time and might briefly switch the view ...");
 		theSpottedTarget = SpottedTarget.new();
-		print("hello 1");
 		theSpottedTarget.init();
 	} else {
 		screen.log.write("Updating spotted target can take time and might briefly switch the view ...");
 		theSpottedTarget.update();
 		is_new = FALSE;
 	}
-	print("hello 2");
 	if (geo.elevation(theSpottedTarget.lat.getValue(), theSpottedTarget.lon.getValue(),10000) == nil) {
-		print("hello 3");
 		var oldView = viewSpottedTarget(theSpottedTarget);
 		var timer = maketimer(10,func(){
 			setprop("/sim/current-view/view-number", oldView);
@@ -59,7 +56,6 @@ var createSpottedTarget = func() {
 		timer.start();
 	}
 	if (is_new == TRUE) {
-		print("hello 4");
 		setprop("ai/models/model-added", theSpottedTarget.ai.getPath());
 	}
 	screen.log.write("... done");
@@ -68,6 +64,9 @@ var createSpottedTarget = func() {
 var focusFLIROnSpottedTarget = func() {
 	if (theSpottedTarget != nil) {
 		mirage2000.flir_updater.click_coord_cam = theSpottedTarget.coord;
+		view.setViewByIndex(102); # cf. views.xml
+	} else {
+		screen.log.write("There is no spotted target registered");
 	}
 }
 
