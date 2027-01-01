@@ -83,10 +83,10 @@
     <name>vtm</name>
     <path>Aircraft/Mirage-2000/Models/Interior/Instruments/vtm/vtm.xml</path>
     <offsets>
-      <x-m>-3.33</x-m>
+      <x-m>-3.325</x-m>
       <y-m>0</y-m>
-      <z-m>-0.12</z-m>
-      <pitch-deg>-20</pitch-deg>
+      <z-m>-0.115</z-m>
+      <pitch-deg>-13</pitch-deg>
     </offsets>
   </model>
 
@@ -222,7 +222,7 @@ TODO: place lights
       </and>
     </condition>
   </animation>
-  
+
   <model>
     <path>Aircraft/Mirage-2000/Models/Interior/Instruments/lights/Light-EffectSide.xml</path>
     <name>banqRight</name>
