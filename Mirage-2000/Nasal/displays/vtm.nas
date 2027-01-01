@@ -75,7 +75,7 @@ var VTM = {
 		                     "name": "vtm_canvas",
 		                     "size": [SCREEN_WIDTH, SCREEN_HEIGHT],
 		                     "view": [SCREEN_WIDTH, SCREEN_HEIGHT],
-		                     "mipmapping": 0
+		                     "mipmapping": 1
 		});
 
 		vtm_obj.input = {
@@ -91,7 +91,7 @@ var VTM = {
 		vtm_obj.n_contacts = 0;
 
 
-		vtm_obj.vtm_canvas.addPlacement({"node": "vtm_ac_object"});
+		vtm_obj.vtm_canvas.addPlacement({"node": "vtm_ac_object", "texture": "vtm.png"});
 		vtm_obj.vtm_canvas.setColorBackground(COLOR_BACKGROUND);
 
 		vtm_obj.root = vtm_obj.vtm_canvas.createGroup("root");
@@ -1016,3 +1016,21 @@ var vtm = nil;
 if (variantID != consts.VARIANT_D) {
 	vtm = VTM.new("VTM");
 }
+
+#var vtm = canvas.new({
+#  "name": "PFD-Test",   # The name is optional but allow for easier identification
+#  "size": [1024, 1024], # Size of the underlying texture (should be a power of 2, required) [Resolution]
+#  "view": [768, 1024],  # Virtual resolution (Defines the coordinate system of the canvas [Dimensions]
+#                        # which will be stretched the size of the texture, required)
+#  "mipmapping": 1       # Enable mipmapping (optional)
+#});
+#vtm.addPlacement({"node": "revi.canvasHUD", "texture": "hud.png"});
+#var group = vtm.createGroup();
+#var text = group.createChild("text", "optional-id-for element")
+#                .setTranslation(10, 20)      # The origin is in the top left corner
+#                .setAlignment("left-center") # All values from osgText are supported (see $FG_ROOT/Docs/README.osgtext)
+#                .setFont("LiberationFonts/LiberationSans-Regular.ttf") # Fonts are loaded either from $AIRCRAFT_DIR/Fonts or $FG_ROOT/Fonts
+#                .setFontSize(14, 1.2)        # Set fontsize and optionally character aspect ratio
+#                .setColor(1,0,0)             # Text color
+#                .setText("This is a text element");
+#text.show();

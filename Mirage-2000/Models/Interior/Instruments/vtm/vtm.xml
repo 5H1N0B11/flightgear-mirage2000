@@ -3,18 +3,22 @@
 <PropertyList>
 	<path>vtm.ac</path>
 
+
 	<animation>
 		<object-name>vtm_ac_object</object-name>
 	</animation>
 
-	<!-- <effect>
-		<inherits-from>Aircraft/Mirage-2000/Models/Effects/Glass/glass</inherits-from>
-		<object-name>vtm_ac_object</object-name>
-	</effect> -->
-
-	<!-- <effect>
-		<inherits-from>Effects/model-transparent</inherits-from>
-		<object-name>vtm_ac_object</object-name>
-	</effect> -->
-
+<!--
+	<animation>
+		<type>pbr</type>
+		<base-color-texture>vtm.png</base-color-texture>
+		<emissive-texture>vtm_lightmap.png</emissive-texture>
+		<object-name>vtm.screen</object-name>
+		<emissive-factor>
+			<r>1</r>
+			<g>1</g>
+			<b>1</b>
+		</emissive-factor>
+	</animation>
+-->
 </PropertyList>
