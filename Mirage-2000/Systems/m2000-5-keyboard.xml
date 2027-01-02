@@ -325,7 +325,7 @@
 			</binding>
 		</key>
 
-		<key n="262">
+		<!-- <key n="262">
 			<name>F6</name>
 			<desc>Enable automatic tracking by FLIR camera</desc>
 			<binding>
@@ -343,8 +343,7 @@
 				<property>/instrumentation/gci/picture</property>
 				<value>1</value>
 			</binding>
-		</key>
-
+		</key> -->
 
 		<key n="261">
 			<name>F5</name>

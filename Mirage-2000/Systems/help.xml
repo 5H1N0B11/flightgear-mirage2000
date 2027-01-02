@@ -129,10 +129,10 @@
 		<desc>Toggle landing lights</desc>
 	</key>
 
-	<key>
+	<!-- <key>
 		<name>F6</name>
 		<desc>Enable automatic tracking by FLIR camera</desc>
-	</key>
+	</key> -->
 
 	<key>
 		<name>J</name>
